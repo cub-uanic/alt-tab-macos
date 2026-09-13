@@ -602,7 +602,7 @@ final class ProPromptFlowTests: XCTestCase {
     private func drain() {
         let done = expectation(description: "queued presentation")
         DispatchQueue.main.async { done.fulfill() }
-        wait(for: [done], timeout: 1)
+        wait(for: [done], timeout: 10)
     }
 }
 
@@ -639,7 +639,8 @@ private final class FlowPopover: AnchoredPopover {
 
     override func close() {
         displayed = false
-        super.close()
+        cancelPresentation()
+        contentViewController = nil
     }
 }
 

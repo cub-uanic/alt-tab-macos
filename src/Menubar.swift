@@ -9,6 +9,7 @@ class Menubar {
     private static var upgradeToProMenuItem: NSMenuItem!
     private static var supportProjectMenuItem: NSMenuItem!
     private static var myAccountMenuItem: NSMenuItem!
+    private static let hiddenImageVisibilityRawValue = 2
     private static let menuDelegate = MenubarMenuDelegate()
     private static let statusItemLifecycle = StatusItemLifecycle(
         create: makeStatusItem, update: loadPreferredIcon, observeRemoval: observeRemovalFromMenubar,
@@ -22,8 +23,8 @@ class Menubar {
     private static func addMenuItem(_ title: String, _ action: Selector, _ keyEquivalent: String, _ target: AnyObject) -> NSMenuItem {
         let item = menu.addItem(withTitle: title, action: action, keyEquivalent: keyEquivalent)
         item.target = target
-        if #available(macOS 27.0, *) {
-            item.preferredImageVisibility = .hidden
+        if item.responds(to: NSSelectorFromString("setPreferredImageVisibility:")) {
+            item.setValue(Self.hiddenImageVisibilityRawValue, forKey: "preferredImageVisibility")
         }
         return item
     }
