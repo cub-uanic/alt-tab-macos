@@ -1,3 +1,10 @@
+## [11.11.1](https://github.com/cub-uanic/alt-tab-macos/compare/v11.11.0...v11.11.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* always PRO ([df35983](https://github.com/cub-uanic/alt-tab-macos/commit/df35983))
+
 # [11.11.0](https://github.com/lwouis/alt-tab-macos/compare/v11.10.2...v11.11.0) (2026-12-03)
 
 
